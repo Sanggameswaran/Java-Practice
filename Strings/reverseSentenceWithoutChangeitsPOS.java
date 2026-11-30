@@ -1,3 +1,4 @@
+package Strings;
 public class reverseSentenceWithoutChangeitsPOS {
     public static void main(String[] args) {
         String str = "Hellow World";
