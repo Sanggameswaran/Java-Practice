@@ -5,24 +5,24 @@ import java.util.HashSet;
 public class longestsubstring {
     public static void main(String[] args) {
         String str = "abcdab"; // len -4
-        int start = 0;
+        int left = 0;
         int maxLength = 0;
         int longestStart = 0;
 
         HashSet<Character> set = new HashSet<>();
 
-        for (int end = 0; end < str.length(); end++) {
+        for (int right = 0; right < str.length(); right++) {
 
-            while (set.contains(str.charAt(end))) {
-                set.remove(str.charAt(start));
-                start++;
+            while (set.contains(str.charAt(right))) {
+                set.remove(str.charAt(left));
+                left++;
             }
 
-            set.add(str.charAt(end));
+            set.add(str.charAt(right));
 
-            if (end - start + 1 > maxLength) {
-                maxLength = end - start + 1;
-                longestStart = start;
+            if (right - left + 1 > maxLength) {
+                maxLength = right - left + 1;
+                longestStart = left;
             }
 
         }
